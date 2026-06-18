@@ -51,7 +51,11 @@ function App() {
 
   // Load a default Pokemon on mount (Pikachu)
   useEffect(() => {
-    fetchPokemon('25'); // Pikachu
+    const loadDefaultPokemon = async () => {
+      await fetchPokemon('25');
+    };
+
+    void loadDefaultPokemon();
   }, []);
 
   return (
